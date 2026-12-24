@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ |  دولاب design tokens
+ |  Every colour is a CSS variable so light and dark mode are the same
+ |  components with a different palette, not two stylesheets.
+ */
+:root {
+    --canvas: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f3ece1;
+    --ink: #1b1512;
+    --ink-soft: #6f6153;
+    --line: #e6dbcb;
+    --accent: #b4502a;
+    --accent-soft: #f6e3d7;
+    --on-accent: #fff8f3;
+    --success: #2f6b4f;
+}
+
+.dark {
+    --canvas: #0e0c0a;
+    --surface: #17130f;
+    --surface-2: #201a14;
+    --ink: #f4ece1;
+    --ink-soft: #a99b8b;
+    --line: #2c241c;
+    --accent: #e07a45;
+    --accent-soft: #3a2418;
+    --on-accent: #150d07;
+    --success: #7fc3a1;
+}
+
+@theme inline {
+    --font-sans: 'Cairo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+    --color-accent-soft: var(--accent-soft);
+    --color-on-accent: var(--on-accent);
+    --color-success: var(--success);
+
+    --radius-card: 1.5rem;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--canvas);
+        color: var(--ink);
+        font-family: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+        font-feature-settings: 'kern' 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    h1, h2, h3, h4 {
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+    }
+}
+
+@layer components {
+    .shell {
+        width: 100%;
+        margin-inline: auto;
+        max-width: 84rem;
+        padding-inline: 1.25rem;
+    }
+
+    @media (min-width: 1024px) {
+        .shell {
+            padding-inline: 2.5rem;
+        }
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: 0.85rem 1.6rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1;
+        transition: transform 160ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled='true'] {
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    .btn-primary {
+        background-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .btn-accent {
+        background-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .btn-accent:hover {
+        filter: brightness(0.94);
+    }
+
+    .btn-ghost {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background-color: transparent;
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--ink);
+        background-color: var(--surface-2);
+    }
+
+    .field {
+        width: 100%;
+        border-radius: 0.9rem;
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .field::placeholder {
+        color: var(--ink-soft);
+        opacity: 0.7;
+    }
+
+    .field:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
+    }
+
+    .label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+    }
+
+    .card {
+        border-radius: var(--radius-card);
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+    }
+
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        padding: 0.35rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+    }
+
+    .hairline {
+        border-color: var(--line);
+    }
+
+    .prose-ar p {
+        margin-bottom: 0.9rem;
+        line-height: 1.9;
+        color: var(--ink-soft);
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-rise {
+        animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
