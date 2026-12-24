@@ -153,7 +153,9 @@ php artisan test
 docker compose up --build
 ```
 
-بيتبني على `php:8.4` + nginx في نفس الحاوية، وبيعمل migrate + seed أول مرة. البيانات في volume.
+بناء على مرحلتين: Node بيبني الأصول، وPHP 8.4 بيخدم التطبيق، والـentrypoint بيعمل migrate + seed أول مرة.
+
+> **ملاحظة صريحة: ملفات Docker مكتوبة ومراجعة، لكنها ماتجربتش.** بيئة التطوير اللي اتبنى فيها المشروع مفيهاش Docker daemon، فمقدرناش نشغّل `docker compose up`. اللي **اتجرب فعليًا** هو `composer setup` على كلون نضيف (اتذكر تحت). لو الـbuild فشل عندك، افتح issue بالخطأ.
 
 ## ملاحظات قبل النشر
 

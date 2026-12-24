@@ -145,7 +145,9 @@ The scripts used are in `scripts/loadtest/`.
 docker compose up --build
 ```
 
-Multi-stage build: Node builds the assets, PHP 8.4 serves the app through `artisan serve` behind a volume for the database, and the entrypoint runs the migrations and seed on first boot.
+Multi-stage build: Node builds the assets, PHP 8.4 serves the app, and the entrypoint runs the migrations and seed on first boot.
+
+> **Honest note: the Docker files are written and reviewed but were never executed.** The development environment this project was built in has no Docker daemon, so `docker compose up` was not run. What *was* executed is `composer setup` on a fresh clone (below). If the build fails for you, please open an issue with the error.
 
 ## Before going live
 
