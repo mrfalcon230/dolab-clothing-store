@@ -18,6 +18,7 @@ use App\Models\StockMovement;
 use App\Payments\PaymentManager;
 use App\Support\Money;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -69,7 +70,7 @@ class CheckoutService
         $coupon = $this->resolveCoupon($data['coupon_code'] ?? null, $this->cart->subtotal());
 
         $order = DB::transaction(function () use ($lines, $data, $method, $governorate, $coupon): Order {
-            /** @var \Illuminate\Support\Collection<int, ProductVariant> $locked */
+            /** @var Collection<int, ProductVariant> $locked */
             $locked = ProductVariant::query()
                 ->with('product')
                 ->whereIn('id', $lines->map(fn (CartLine $line): int => $line->variant->id)->all())

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\StockMovementReason;
 use App\Models\Category;
 use App\Models\Color;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\Size;
 use App\Models\StockMovement;
-use App\Enums\StockMovementReason;
 use App\Support\Money;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;

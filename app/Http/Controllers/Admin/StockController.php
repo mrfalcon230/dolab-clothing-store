@@ -8,7 +8,6 @@ use App\Enums\StockMovementReason;
 use App\Http\Controllers\Controller;
 use App\Models\Color;
 use App\Models\Product;
-use App\Models\ProductVariant;
 use App\Models\Size;
 use App\Models\StockMovement;
 use Illuminate\Contracts\View\View;

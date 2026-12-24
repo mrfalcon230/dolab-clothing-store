@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Payment webhooks are authenticated by their own signature, not by a CSRF token.
         $middleware->validateCsrfTokens(except: ['webhooks/*']);
 
-        $middleware->alias(['admin' => \App\Http\Middleware\EnsureUserIsAdmin::class]);
+        $middleware->alias(['admin' => EnsureUserIsAdmin::class]);
 
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })

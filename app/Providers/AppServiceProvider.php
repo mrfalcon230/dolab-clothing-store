@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Order;
+use App\Models\Product;
 use App\Payments\Gateways\CashOnDeliveryGateway;
 use App\Payments\Gateways\FawryGateway;
 use App\Payments\Gateways\InstaPayGateway;
 use App\Payments\PaymentManager;
 use App\Services\Cart;
-use Illuminate\Contracts\Session\Session;
-use App\Models\Product;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
@@ -44,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
             ->orWhere('slug', $value)
             ->firstOrFail());
 
-        Route::bind('order', fn (string $value): \App\Models\Order => \App\Models\Order::query()
+        Route::bind('order', fn (string $value): Order => Order::query()
             ->where('id', $value)
             ->orWhere('number', strtoupper($value))
             ->firstOrFail());

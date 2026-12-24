@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductVariant;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -42,7 +43,7 @@ class HomeController extends Controller
 
         return view('home', [
             'featured' => $featured,
-            'variantCount' => \App\Models\ProductVariant::query()->where('stock', '>', 0)->count(),
+            'variantCount' => ProductVariant::query()->where('stock', '>', 0)->count(),
             'newest' => $newest,
             'categories' => $categories,
             'matrixProduct' => $matrixProduct,

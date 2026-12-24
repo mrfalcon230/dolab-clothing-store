@@ -8,6 +8,7 @@ use App\Enums\CouponType;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\StockMovement;
+use App\Services\Cart;
 use App\Support\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -215,6 +216,6 @@ class StorefrontTest extends TestCase
 
     private function cartCount(): int
     {
-        return (int) app(\App\Services\Cart::class)->count();
+        return (int) app(Cart::class)->count();
     }
 }
