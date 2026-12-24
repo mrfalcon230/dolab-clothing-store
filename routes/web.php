@@ -1,5 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\CouponController as AdminCouponController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StockController as AdminStockController;
+use App\Http\Controllers\Admin\TaxonomyController as AdminTaxonomyController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\SandboxPaymentController;
 use App\Http\Controllers\Storefront\CartController;
@@ -9,9 +16,6 @@ use App\Http\Controllers\Storefront\OrderTrackingController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\ProductController;
 use Illuminate\Support\Facades\Route;
-
-<?php
-
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -46,3 +50,39 @@ Route::post('/webhooks/payments/{gateway}', PaymentWebhookController::class)->na
 Route::post('/payments/{order:number}/simulate', SandboxPaymentController::class)
     ->middleware('throttle:10,1')
     ->name('payments.sandbox.simulate');
+
+/*
+ |--------------------------------------------------------------------------
+ | Admin
+ |--------------------------------------------------------------------------
+ | A separate session-authenticated area. Nothing here is loaded by the
+ | storefront, so the customer-facing pages pay nothing for it.
+ */
+Route::prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('login', [AdminAuthController::class, 'create'])->name('login');
+    Route::post('login', [AdminAuthController::class, 'store'])->middleware('throttle:admin-login')->name('login.store');
+    Route::post('logout', [AdminAuthController::class, 'destroy'])->name('logout');
+
+    Route::middleware(['auth', 'admin'])->group(function (): void {
+        Route::get('/', AdminDashboardController::class)->name('dashboard');
+
+        Route::resource('products', AdminProductController::class)->except('show');
+        Route::get('products/{product}/stock', [AdminStockController::class, 'edit'])->name('products.stock');
+        Route::put('products/{product}/stock', [AdminStockController::class, 'update'])->name('products.stock.update');
+
+        Route::resource('orders', AdminOrderController::class)->only(['index', 'show']);
+        Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
+        Route::patch('orders/{order}/payment', [AdminOrderController::class, 'updatePayment'])->name('orders.payment');
+
+        Route::resource('coupons', AdminCouponController::class)->except(['show']);
+
+        Route::get('taxonomy', [AdminTaxonomyController::class, 'index'])->name('taxonomy.index');
+        Route::post('taxonomy/categories', [AdminTaxonomyController::class, 'storeCategory'])->name('taxonomy.categories.store');
+        Route::put('taxonomy/categories/{category}', [AdminTaxonomyController::class, 'updateCategory'])->name('taxonomy.categories.update');
+        Route::delete('taxonomy/categories/{category}', [AdminTaxonomyController::class, 'destroyCategory'])->name('taxonomy.categories.destroy');
+        Route::post('taxonomy/sizes', [AdminTaxonomyController::class, 'storeSize'])->name('taxonomy.sizes.store');
+        Route::delete('taxonomy/sizes/{size}', [AdminTaxonomyController::class, 'destroySize'])->name('taxonomy.sizes.destroy');
+        Route::post('taxonomy/colors', [AdminTaxonomyController::class, 'storeColor'])->name('taxonomy.colors.store');
+        Route::delete('taxonomy/colors/{color}', [AdminTaxonomyController::class, 'destroyColor'])->name('taxonomy.colors.destroy');
+    });
+});
