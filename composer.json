@@ -49,7 +49,7 @@
             "@php artisan dev"
         ],
         "test": [
-            "@php artisan config:clear --ansi @no_additional_args",
+            "@php artisan optimize:clear",
             "@php artisan test"
         ],
         "post-autoload-dump": [
