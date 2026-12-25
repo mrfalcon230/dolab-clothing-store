@@ -15,6 +15,17 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Views are rendered without the built assets, so the suite runs on a
+     * fresh clone before `npm run build` has ever been executed.
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }
+
     protected function categoryRow(array $attributes = []): Category
     {
         return Category::query()->create($attributes + [

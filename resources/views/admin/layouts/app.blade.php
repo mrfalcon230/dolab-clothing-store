@@ -18,71 +18,53 @@
 </head>
 <body class="min-h-screen bg-canvas text-ink antialiased" x-data="{ open: false }">
     <div class="flex min-h-screen">
-        {{-- Sidebar --}}
-        <aside class="hidden w-64 shrink-0 border-e border-line bg-surface lg:block">
-            <div class="flex h-16 items-center gap-2.5 border-b border-line px-5">
-                <span class="grid size-9 place-items-center rounded-xl bg-ink text-canvas">
-                    <x-heroicon-o-home-modern class="size-5" />
+        {{-- Sidebar: a single column, no cards, no shadows on items --}}
+        <aside class="hidden w-[252px] shrink-0 flex-col border-e border-line bg-surface lg:flex">
+            <div class="flex h-14 items-center gap-2.5 px-4">
+                <span class="grid size-8 place-items-center rounded-lg bg-ink text-canvas">
+                    <x-heroicon-o-shopping-bag class="size-4.5" stroke-width="1.5" />
                 </span>
-                <div>
-                    <p class="text-sm font-extrabold leading-none">{{ config('store.name') }}</p>
-                    <p class="mt-1 text-[10px] font-bold tracking-widest text-ink-soft">ADMIN</p>
+                <div class="min-w-0">
+                    <p class="truncate text-[15px] font-extrabold leading-none">{{ config('store.name') }}</p>
+                    <p class="mt-1 text-[10px] font-semibold tracking-[0.12em] text-ink-soft">لوحة التحكم</p>
                 </div>
             </div>
 
-            <nav class="p-3 text-sm">
-                @php
-                    $items = [
-                        ['route' => 'admin.dashboard', 'label' => 'لوحة التحكم', 'icon' => 'squares-2x2', 'active' => request()->routeIs('admin.dashboard')],
-                        ['route' => 'admin.products.index', 'label' => 'المنتجات', 'icon' => 'tag', 'active' => request()->routeIs('admin.products.*')],
-                        ['route' => 'admin.orders.index', 'label' => 'الأوردرات', 'icon' => 'clipboard-document-list', 'active' => request()->routeIs('admin.orders.*')],
-                        ['route' => 'admin.coupons.index', 'label' => 'الكوبونات', 'icon' => 'ticket', 'active' => request()->routeIs('admin.coupons.*')],
-                        ['route' => 'admin.taxonomy.index', 'label' => 'الأقسام والمقاسات', 'icon' => 'swatch', 'active' => request()->routeIs('admin.taxonomy.*')],
-                    ];
-                @endphp
+            <div class="flex-1 overflow-y-auto px-2 py-4">
+                @include('admin.partials.nav')
+            </div>
 
-                @foreach ($items as $item)
-                    <a
-                        href="{{ route($item['route']) }}"
-                        class="mb-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold transition {{ $item['active'] ? 'bg-ink text-canvas' : 'text-ink-soft hover:bg-surface-2 hover:text-ink' }}"
-                    >
-                        <x-dynamic-component :component="'heroicon-o-'.$item['icon']" class="size-4.5" />
-                        {{ $item['label'] }}
-                    </a>
-                @endforeach
-
-                <div class="mt-4 border-t border-line pt-4">
-                    <a href="{{ route('home') }}" class="mb-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-ink-soft hover:bg-surface-2 hover:text-ink">
-                        <x-heroicon-o-arrow-top-right-on-square class="size-4.5" />
-                        عرض المتجر
-                    </a>
-                    <form method="POST" action="{{ route('admin.logout') }}">
-                        @csrf
-                        <button type="submit" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 font-bold text-rose-600 hover:bg-rose-50">
-                            <x-heroicon-o-arrow-right-on-rectangle class="size-4.5" />
-                            تسجيل الخروج
-                        </button>
-                    </form>
-                </div>
-            </nav>
+            <div class="border-t border-line px-2 py-3">
+                <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-semibold text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink">
+                    <x-heroicon-o-arrow-top-right-on-square class="size-5 shrink-0" stroke-width="1.5" />
+                    <span>عرض المتجر</span>
+                </a>
+                <form method="POST" action="{{ route('admin.logout') }}">
+                    @csrf
+                    <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-semibold text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink">
+                        <x-heroicon-o-arrow-right-start-on-rectangle class="size-5 shrink-0" stroke-width="1.5" />
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </form>
+            </div>
         </aside>
 
         {{-- Main --}}
         <div class="flex min-w-0 flex-1 flex-col">
-            <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-canvas/90 px-4 backdrop-blur lg:px-8">
-                <button type="button" class="rounded-full p-2 hover:bg-surface-2 lg:hidden" @click="open = true" aria-label="القائمة">
-                    <x-heroicon-o-bars-3 class="size-5" />
+            <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas/90 px-4 backdrop-blur lg:px-8">
+                <button type="button" class="-ms-1 rounded-lg p-2 text-ink-soft hover:bg-surface-2 hover:text-ink lg:hidden" @click="open = true" aria-label="القائمة">
+                    <x-heroicon-o-bars-3 class="size-5" stroke-width="1.5" />
                 </button>
 
-                <h1 class="text-base font-extrabold">@yield('heading', 'لوحة التحكم')</h1>
+                <h1 class="truncate text-[15px] font-bold">@yield('heading', 'لوحة التحكم')</h1>
 
-                <div class="ms-auto flex items-center gap-3 text-xs font-bold text-ink-soft">
-                    <span>{{ auth()->user()?->name }}</span>
-                    <span class="grid size-8 place-items-center rounded-full bg-surface-2">{{ mb_substr(auth()->user()?->name ?? 'م', 0, 1) }}</span>
+                <div class="ms-auto flex items-center gap-2 text-xs font-semibold text-ink-soft">
+                    <span class="hidden sm:inline">{{ auth()->user()?->name }}</span>
+                    <span class="grid size-7 place-items-center rounded-full bg-surface-2 text-[11px] font-bold text-ink">{{ mb_substr(auth()->user()?->name ?? 'م', 0, 1) }}</span>
                 </div>
             </header>
 
-            <main class="flex-1 overflow-x-hidden p-4 lg:p-8">
+            <main class="min-w-0 flex-1 p-4 lg:p-8">
                 @include('partials.flash')
                 @yield('content')
             </main>
@@ -92,19 +74,34 @@
     {{-- Mobile drawer --}}
     <div x-show="open" x-cloak class="fixed inset-0 z-50 lg:hidden">
         <div class="absolute inset-0 bg-ink/40 backdrop-blur-sm" @click="open = false"></div>
-        <div class="absolute inset-y-0 start-0 w-[80%] max-w-xs bg-surface p-5 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold">{{ config('store.name') }} — ADMIN</span>
-                <button type="button" @click="open = false" aria-label="إغلاق"><x-heroicon-o-x-mark class="size-5" /></button>
+        <div class="absolute inset-y-0 start-0 flex w-[280px] max-w-[85%] flex-col bg-surface shadow-xl">
+            <div class="flex h-14 items-center justify-between px-4">
+                <span class="flex items-center gap-2.5">
+                    <span class="grid size-8 place-items-center rounded-lg bg-ink text-canvas">
+                        <x-heroicon-o-shopping-bag class="size-4.5" stroke-width="1.5" />
+                    </span>
+                    <span class="text-[15px] font-extrabold">{{ config('store.name') }}</span>
+                </span>
+                <button type="button" class="-me-1 rounded-lg p-2 text-ink-soft hover:bg-surface-2 hover:text-ink" @click="open = false" aria-label="إغلاق">
+                    <x-heroicon-o-x-mark class="size-5" stroke-width="1.5" />
+                </button>
             </div>
-            <nav class="mt-6 space-y-1 text-sm font-bold">
-                <a href="{{ route('admin.dashboard') }}" class="block rounded-xl px-3 py-2.5 hover:bg-surface-2">لوحة التحكم</a>
-                <a href="{{ route('admin.products.index') }}" class="block rounded-xl px-3 py-2.5 hover:bg-surface-2">المنتجات</a>
-                <a href="{{ route('admin.orders.index') }}" class="block rounded-xl px-3 py-2.5 hover:bg-surface-2">الأوردرات</a>
-                <a href="{{ route('admin.coupons.index') }}" class="block rounded-xl px-3 py-2.5 hover:bg-surface-2">الكوبونات</a>
-                <a href="{{ route('admin.taxonomy.index') }}" class="block rounded-xl px-3 py-2.5 hover:bg-surface-2">الأقسام والمقاسات</a>
-                <a href="{{ route('home') }}" class="block rounded-xl px-3 py-2.5 text-ink-soft hover:bg-surface-2">عرض المتجر</a>
-            </nav>
+            <div class="flex-1 overflow-y-auto px-2 py-4">
+                @include('admin.partials.nav')
+            </div>
+            <div class="border-t border-line px-2 py-3">
+                <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink">
+                    <x-heroicon-o-arrow-top-right-on-square class="size-5 shrink-0" stroke-width="1.5" />
+                    <span>عرض المتجر</span>
+                </a>
+                <form method="POST" action="{{ route('admin.logout') }}">
+                    @csrf
+                    <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink">
+                        <x-heroicon-o-arrow-right-start-on-rectangle class="size-5 shrink-0" stroke-width="1.5" />
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 </body>

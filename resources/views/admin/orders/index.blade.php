@@ -6,11 +6,11 @@
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2 text-xs font-bold">
-            <a href="{{ route('admin.orders.index', ['q' => $search]) }}" class="rounded-full px-3 py-1.5 {{ $status === null ? 'bg-ink text-canvas' : 'bg-surface-2 text-ink-soft hover:text-ink' }}">الكل</a>
+            <a href="{{ route('admin.orders.index', ['q' => $search]) }}" class="rounded-md px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors {{ $status === null ? 'bg-accent-soft text-accent' : 'text-ink-soft hover:bg-surface-2 hover:text-ink' }}">الكل</a>
             @foreach (\App\Enums\OrderStatus::cases() as $case)
                 <a
                     href="{{ route('admin.orders.index', ['status' => $case->value, 'q' => $search]) }}"
-                    class="rounded-full px-3 py-1.5 {{ $status === $case ? 'bg-ink text-canvas' : 'bg-surface-2 text-ink-soft hover:text-ink' }}"
+                    class="rounded-md px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors {{ $status === $case ? 'bg-accent-soft text-accent' : 'text-ink-soft hover:bg-surface-2 hover:text-ink' }}"
                 >{{ $case->label() }} <span class="opacity-60">{{ $counts[$case->value] ?? 0 }}</span></a>
             @endforeach
         </div>
@@ -24,45 +24,45 @@
         </form>
     </div>
 
-    <div class="card mt-5 overflow-x-auto">
-        <table class="w-full text-xs">
-            <thead class="bg-surface-2 text-[11px]">
-                <tr>
-                    <th class="p-3 text-start font-extrabold">الأوردر</th>
-                    <th class="p-3 text-start font-extrabold">العميل</th>
-                    <th class="p-3 text-start font-extrabold">المحافظة</th>
-                    <th class="p-3 text-start font-extrabold">الدفع</th>
-                    <th class="p-3 text-start font-extrabold">الإجمالي</th>
-                    <th class="p-3 text-start font-extrabold">الحالة</th>
-                    <th class="p-3"></th>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-line bg-surface">
+        <table class="w-full text-[12.5px]">
+            <thead>
+                <tr class="border-b border-line/70 text-[11px] text-ink-soft">
+                    <th class="px-4 py-2.5 text-start font-semibold">الأوردر</th>
+                    <th class="px-4 py-2.5 text-start font-semibold">العميل</th>
+                    <th class="px-4 py-2.5 text-start font-semibold">المحافظة</th>
+                    <th class="px-4 py-2.5 text-start font-semibold">الدفع</th>
+                    <th class="px-4 py-2.5 text-start font-semibold">الإجمالي</th>
+                    <th class="px-4 py-2.5 text-start font-semibold">الحالة</th>
+                    <th class="px-4 py-2.5"></th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-line">
+            <tbody>
                 @forelse ($orders as $order)
-                    <tr class="hover:bg-surface-2/50">
-                        <td class="p-3">
-                            <p class="font-extrabold" dir="ltr">{{ $order->number }}</p>
-                            <p class="text-[10px] text-ink-soft">{{ $order->created_at->translatedFormat('j M - g:i A') }}</p>
+                    <tr class="border-b border-line/50 last:border-0 hover:bg-surface-2/40">
+                        <td class="px-4 py-2.5">
+                            <p class="font-bold tabular-nums" dir="ltr">{{ $order->number }}</p>
+                            <p class="text-[10.5px] text-ink-soft">{{ $order->created_at->locale('ar')->diffForHumans() }}</p>
                         </td>
-                        <td class="p-3">
-                            <p class="font-bold">{{ $order->customer_name }}</p>
-                            <p class="text-[10px] text-ink-soft" dir="ltr">{{ $order->customer_phone }}</p>
+                        <td class="px-4 py-2.5">
+                            <p class="font-semibold">{{ $order->customer_name }}</p>
+                            <p class="text-[10.5px] text-ink-soft" dir="ltr">{{ $order->customer_phone }}</p>
                         </td>
                         <td class="p-3 text-ink-soft">{{ $order->governorate_name }}</td>
-                        <td class="p-3">
-                            <p class="font-bold">{{ $order->payment_method->label() }}</p>
-                            <span class="rounded-full px-1.5 py-0.5 text-[9px] font-extrabold ring-1 {{ $order->payment_status->badgeClasses() }}">{{ $order->payment_status->label() }}</span>
+                        <td class="px-4 py-2.5">
+                            <p class="font-semibold">{{ $order->payment_method->label() }}</p>
+                            <p class="text-[10.5px] text-ink-soft">{{ $order->payment_status->label() }}</p>
                         </td>
-                        <td class="p-3 font-bold tabular-nums">{{ $order->total()->format() }}</td>
-                        <td class="p-3">
-                            <span class="rounded-full px-2 py-1 text-[10px] font-extrabold ring-1 {{ $order->status->badgeClasses() }}">{{ $order->status->label() }}</span>
+                        <td class="px-4 py-2.5 font-semibold tabular-nums"><x-money :amount="$order->total()" /></td>
+                        <td class="px-4 py-2.5">
+                            <x-admin.status-badge :status="$order->status" />
                         </td>
-                        <td class="p-3 text-end">
-                            <a href="{{ route('admin.orders.show', $order) }}" class="rounded-lg bg-surface-2 px-2 py-1.5 font-bold hover:bg-line">تفاصيل</a>
+                        <td class="px-4 py-2.5 text-end">
+                            <a href="{{ route('admin.orders.show', $order) }}" class="rounded-md px-2 py-1 text-[11.5px] font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink">تفاصيل</a>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="p-8 text-center text-ink-soft">مفيش أوردرات بالفلتر ده.</td></tr>
+                    <tr><td colspan="7" class="px-4 py-10 text-center text-[12px] text-ink-soft">مفيش أوردرات بالفلتر ده.</td></tr>
                 @endforelse
             </tbody>
         </table>

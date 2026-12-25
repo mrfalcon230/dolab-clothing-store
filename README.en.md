@@ -103,10 +103,12 @@ Deliberate decisions:
 ## Tests
 
 ```bash
-php artisan test
+php artisan test        # or: composer test
 ```
 
-28 tests / 116 assertions, all on in-memory SQLite. What they cover:
+The suite runs on a **fresh clone after `composer install` alone** — no `.env` to create, no assets to build (the repo ships `.env.testing` and the base TestCase calls `withoutVite()`).
+
+39 tests / 147 assertions, all on in-memory SQLite. What they cover:
 
 - A full order from cart to checkout: totals, stock decrement, stock movement, cart cleared.
 - Refusing an order when stock ran out between cart and payment, and refusing quantities above stock.
