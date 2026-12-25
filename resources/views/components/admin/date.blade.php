@@ -2,7 +2,7 @@
 @if ($at)
     @php
         // Arabic month names and Arabic time markers, with Arabic-Indic digits:
-        // «٣ ديسمبر ٢٠٢٥ · ١٢:٠٤ ص» instead of «3 Dec - 12:04 AM».
+        // "3 December 2025 · 12:04 AM" in Arabic, with Arabic-Indic digits, not "3 Dec - 12:04 AM".
         $moment = $at->copy()->locale('ar');
         $label = $moment->translatedFormat('j F Y');
 

@@ -1,41 +1,37 @@
-<div dir="rtl">
+# Dolab — an Arabic RTL clothing store on Laravel
 
-# دولاب
+An **open source**, **self-hosted clothing store** for **Laravel** with an Arabic RTL storefront and an English switch: sizes and colors with **stock per size × color combination**, cash on delivery, InstaPay and Fawry, order-by-WhatsApp, order tracking without an account, and a full admin panel.
 
-[English version](README.en.md)
+Open source under MIT. The point is to be a working reference for an Arabic RTL store that fits the Egyptian market, not another YouTube-clone.
 
-متجر ملابس مصري مبني بلارافيل: مقاسات وألوان بمخزون منفصل لكل تركيبة، دفع عند الاستلام وإنستاباي وفوري، طلب على واتساب، تتبع أوردر من غير تسجيل دخول، ولوحة تحكم كاملة.
+![Home](docs/screenshots/home.png)
 
-مشروع مفتوح المصدر تحت رخصة MIT. الهدف منه إنه يبقى مرجع شغّال لمتجر عربي RTL بمواصفات السوق المصري، مش نسخة من درس يوتيوب.
+## What makes it different
 
-![الصفحة الرئيسية](docs/screenshots/home.png)
+- **Stock per size × color, not one number per product.** Every combination is its own row with its own SKU, and the storefront disables a size before the customer can add it.
+- **Real oversell protection.** Checkout re-reads stock with `lockForUpdate` inside a transaction, so when two customers buy the last piece at the same time only one of them wins.
+- **A stock movement ledger** for every change: sale, cancellation, restock, manual admin edit.
+- **Egyptian payments behind a driver pattern**: cash on delivery, InstaPay, Fawry. All sandbox in this repo.
+- **Order on WhatsApp** from the product page, the cart and the confirmation page, with a pre-filled message.
+- **Order tracking** with just the order number, no login, plus a status timeline and an expected delivery date per governorate.
+- **Shipping to all 27 governorates** with its own price, delivery window and cash collection fee, and a free shipping threshold.
+- **Arabic RTL first**, light and dark mode from the same design tokens, Cairo font self-hosted (no CDN).
 
-## اللي بيميّزه
+## Screenshots
 
-- **مخزون لكل مقاس × لون، مش رقم واحد للقطعة.** كل تركيبة ليها صف مخزون وSKU خاص بيها، والواجهة بتقفل المقاس اللي خلص قبل ما العميل يضغط «ضيف للسلة».
-- **منع البيع الزيادة بشكل حقيقي.** الشيك أوت بيعيد قراءة المخزون بقفل على الصفوف (`lockForUpdate`) جوّه transaction، فلو اتنين اشتروا آخر قطعة في نفس اللحظة واحد بس هيكمّل.
-- **سجل حركة مخزون** لكل تغيير: بيع، إلغاء أوردر، توريد، تعديل يدوي من اللوحة.
-- **دفع مصري بالـ driver pattern**: دفاع عند الاستلام، إنستاباي، فوري — كلهم بواجهة واحدة، والنسخة دي sandbox.
-- **طلب على واتساب** من صفحة المنتج والسلة وتأكيد الأوردر، برسالة جاهزة فيها المقاس واللون والسعر.
-- **تتبع أوردر** برقم الأوردر بس، من غير تسجيل دخول، مع timeline للحالة وموعد توصيل متوقع حسب المحافظة.
-- **شحن لكل ٢٧ محافظة** بسعر ومدة ورسوم تحصيل لكل محافظة، وشحن مجاني فوق حد معيّن.
-- **RTL عربي من الأول**، لايت ودارك مود من نفس التوكنز، وخط Cairo مستضاف جوّه الريبو (مش CDN).
-
-## اللقطات
-
-| المتجر | صفحة المنتج |
+| Storefront | Product page |
 | --- | --- |
-| ![الرئيسية](docs/screenshots/home.png) | ![منتج](docs/screenshots/product.png) |
+| ![Home](docs/screenshots/home.png) | ![Product](docs/screenshots/product.png) |
 
-| الوضع الليلي | الموبايل |
+| Dark mode | Mobile |
 | --- | --- |
-| ![ليلي](docs/screenshots/home-dark.png) | ![موبايل](docs/screenshots/home-mobile.png) |
+| ![Dark](docs/screenshots/home-dark.png) | ![Mobile](docs/screenshots/home-mobile.png) |
 
-| لوحة التحكم | مصفوفة المخزون |
+| Admin dashboard | Stock matrix |
 | --- | --- |
-| ![داشبورد](docs/screenshots/admin-dashboard.png) | ![مخزون](docs/screenshots/admin-stock.png) |
+| ![Dashboard](docs/screenshots/admin-dashboard.png) | ![Stock](docs/screenshots/admin-stock.png) |
 
-## التشغيل في ٤ خطوات
+## Quick start
 
 ```bash
 composer install
@@ -45,109 +41,86 @@ npm install && npm run build
 php artisan serve
 ```
 
-افتح `http://localhost:8000`.
+Or the one command version (creates `.env`, key, sqlite file, schema, demo data and assets):
 
-**حساب اللوحة:** `admin@dolab.test` / `password` — على `/admin`. غيّره قبل أي استخدام حقيقي.
+```bash
+composer install && composer setup && php artisan serve
+```
 
-البيانات التجريبية: ١٠ منتجات، ٨٣ تركيبة مقاس×لون، ٢٧ محافظة، وكوبون `WELCOME10` (١٠٪ بحد أدنى ٥٠٠ ج.م).
+Open `http://localhost:8000`.
 
-## الدفع — sandbox مش حقيقي
+**Admin:** `admin@dolab.test` / `password` on `/admin`. Change it before any real use.
 
-المشروع **مش بيحصّل فلوس**. كل الـ drivers بتشتغل في وضع تجريبي:
+Demo data: 10 products, 82 size × color variants, 27 governorates, and the coupon `WELCOME10` (10% off, minimum 500 EGP).
 
-| الطريقة | في الساندبوكس | في الإنتاج |
+## Payments are sandbox
+
+Nothing is charged. Every driver runs in sandbox mode:
+
+| Method | Sandbox behaviour | Production |
 | --- | --- | --- |
-| دفع عند الاستلام | الأوردر بيتسجل و`payment_status = pending` لحد التحصيل | نفس السلوك |
-| إنستاباي | بيوري حساب إنستاباي من الكونفيج و`awaiting_verification` لحد ما حد يأكد التحويل | يحتاج بيانات التاجر أو API إنستاباي |
-| فوري | بيطلّع كود دفع ٨ أرقام محلي و`pending` | يحتاج `FAWRY_MERCHANT_CODE` و`FAWRY_SECURITY_KEY` من فوري |
+| Cash on delivery | Order is stored with `payment_status = pending` until collection | Same |
+| InstaPay | Shows the handle from config, `awaiting_verification` until someone confirms the transfer | Needs merchant credentials or InstaPay API access |
+| Fawry | Generates a local 8-digit reference, `pending` | Needs `FAWRY_MERCHANT_CODE` and `FAWRY_SECURITY_KEY` |
 
-فيه زرار **«محاكاة الدفع الناجح»** في صفحة الأوردر، وبيظهر بس لما `PAYMENT_SANDBOX=true` وطريقة الدفع بتدعم callbacks، وواضح إنه محاكاة. أول ما تحوّل `PAYMENT_SANDBOX=false` الزرار بيختفي خالص والاعتماد بيبقى على الـ webhook الموقّع.
+There is a clearly labelled **"simulate successful payment"** button on the order page. It only appears while `PAYMENT_SANDBOX=true` and the gateway supports callbacks, and it disappears entirely when you flip the flag. Production relies on the signed webhook.
 
-### إزاي تضيف بوابة حقيقية
+### Adding a real gateway
 
 ```php
-// app/Payments/Gateways/MyGateway.php
 final class MyGateway implements PaymentGateway
 {
     public function key(): string { return 'my-gateway'; }
-    public function charge(Order $order): PaymentResult { /* كلم API البوابة */ }
-    public function verifyCallback(Request $request): bool { /* تحقق التوقيع */ }
+    public function charge(Order $order): PaymentResult { /* call the provider */ }
+    public function verifyCallback(Request $request): bool { /* verify the signature */ }
     // ...
 }
 ```
 
-وبعدها سجّلها في `AppServiceProvider` وضيف مفتاحها في `config/payments.php`. مفيش أي مكان تاني في الكود بيتفرّع على اسم البوابة.
+Register it in `AppServiceProvider` and add its keys to `config/payments.php`. Nothing else in the codebase branches on a gateway name.
 
-## المعمارية
+## Architecture
 
 ```
 app/
-├── Actions/            # (منطق مركّب لو احتاج)
 ├── Enums/              # OrderStatus, PaymentMethod, PaymentStatus, CouponType, StockMovementReason
 ├── Models/             # Product, ProductVariant, Order, OrderItem, OrderEvent, Coupon, Governorate...
 ├── Payments/           # Contracts/PaymentGateway + Gateways/{Cod,InstaPay,Fawry} + PaymentManager
-├── Queries/            # ProductQuery (فلاتر السوق)
+├── Queries/            # ProductQuery (shop filters)
 ├── Services/           # Cart, CheckoutService, OrderPricing, ShippingCalculator, OrderNumberGenerator
-├── Support/            # Money (هللات/قروش كأعداد صحيحة)
+├── Support/            # Money (integer minor units)
 └── Http/Controllers/   # Storefront + Admin
 ```
 
-قرارات مقصودة:
+Deliberate decisions:
 
-- **الفلوس بتتخزن أعداد صحيحة بالقروش** (`price_minor`, `total_minor`) وفي `Money` value object، فمفيش أخطاء تقريب في الجمع أو الخصم.
-- **الأسعار والخصومات بتتحسب على السيرفر بس.** `OrderPricing` هي المكان الوحيد اللي بيحسب الإجمالي، ونفس الخدمة بتغذّي معاينة الشيك أوت والأوردر المخزّن، فمستحيل يختلفوا.
-- **snapshots في `order_items`**: اسم المنتج والمقاس واللون والسعر وقت الشراء، فتعديل المنتج بعد كده مابيغيّرش أوردر قديم.
-- **حالة الأوردر بماشين حالة**: `OrderStatus::allowedTransitions()` بتمنع أي انتقال مش منطقي (مثلاً من «قيد المراجعة» لـ«تم التسليم» على طول).
-- **السلة بتخزّن IDs وكميات بس** في السيشن، وبتعيد قراءة الكتالوج كل مرة، فالسعر والمخزون دايمًا محدّثين.
-
-## الاختبارات
-
-```bash
-php artisan test        # أو composer test
-```
-
-التيستات بتشتغل على **كلون نضيف بعد `composer install` بس** — من غير ما تعمل `.env` ولا تبني الأصول (فيه `.env.testing` جوّه الريبو و`withoutVite()` في الـTestCase).
-
-٣٩ تيست / ١٤٧ assertion، كلهم بيعدّوا على SQLite في الذاكرة. أهم اللي بيغطوه:
-
-- أوردر كامل من السلة للدفع: الإجمالي، خصم المخزون، سجل الحركة، تفريغ السلة.
-- رفض الأوردر لو المخزون خلص بين السلة والدفع، ورفض كمية أكبر من المتاح.
-- **الأسعار مش بتتقبل من الفورم**: بعت `price=1` و`total=1` في الطلب والأوردر اتحسب بالسعر الصح.
-- كوبون صحيح وكوبون غلط، والحد الأدنى للكوبون.
-- webhook بتوقيع صح بيرجّع الأوردر «مدفوع»، وتوقيع غلط بيترفض ٤٠١، ومبلغ مش مطابق بيترفض.
-- زرار المحاكاة بيشتغل في الساندبوكس بس وبيرجع ٤٠٤ لما يتقفل.
-- زائر على `/admin` بيترد للدخول، وحساب عادي بياخد ٤٠٣، والأدمن بس اللي بيغيّر الحالة أو المخزون.
-- إلغاء الأوردر بيرجّع المخزون ويسجّل الحركة.
+- **Money is stored as integers in piasters** (`price_minor`, `total_minor`) behind a `Money` value object, so no floating point error can reach a total.
+- **Prices and discounts are computed on the server only.** `OrderPricing` is the single place that calculates a total, and the same service feeds the checkout preview and the stored order, so they cannot disagree.
+- **Snapshots in `order_items`**: product name, size, color and price at the time of purchase, so editing a product later never rewrites history.
+- **Order status is a state machine**: `OrderStatus::allowedTransitions()` blocks jumps that make no sense (pending straight to delivered).
+- **The cart stores ids and quantities only** in the session and re-hydrates the catalogue on every read, so prices and stock are always current.
 
 
-## الأداء واختبار الحمل
+## Performance and load test
 
-الأرقام دي **مقاسة فعلًا** على صندوق بـ **vCPU واحد و٢ جيجا رام**، بمخدم FrankenPHP v1.14 (PHP 8.6) مش `artisan serve`، وبعد `php artisan optimize` و`SESSION_DRIVER=file` و`CACHE_STORE=file`:
+Measured on a **single vCPU / 2 GB** box with FrankenPHP v1.14 (PHP 8.6), after `php artisan optimize`, with `SESSION_DRIVER=file` and `CACHE_STORE=file`:
 
-| الحمل | RPS | p50 | p95 | p99 | نسبة الأخطاء |
+| Load | RPS | p50 | p95 | p99 | Errors |
 | --- | --- | --- | --- | --- | --- |
-| 1 مستخدم | 42 | 17.5ms | 72ms | 137ms | 0% |
-| 100 متزامن | 45.8 | 2.03s | 3.74s | 3.87s | 0% |
-| 500 متزامن | 46.2 | 10.2s | 12.7s | 12.8s | 0% |
-| 1000 متزامن | 48.2 | 13.7s | 14.8s | 15.0s | 20.9% (timeout من العميل، مفيش 5xx) |
-| كتابة: webhook بـ100 متزامن | 135.3 | 0.54s | 2.02s | 2.10s | 0% |
+| 1 user | 42 | 17.5ms | 72ms | 137ms | 0% |
+| 100 concurrent | 45.8 | 2.03s | 3.74s | 3.87s | 0% |
+| 500 concurrent | 46.2 | 10.2s | 12.7s | 12.8s | 0% |
+| 1000 concurrent | 48.2 | 13.7s | 14.8s | 15.0s | 20.9% (client timeout, no 5xx) |
+| Write path: webhook, 100 concurrent | 135.3 | 0.54s | 2.02s | 2.10s | 0% |
 
-**قراءة الأرقام بصراحة:**
+How to read that:
 
-- **مفيش أي 500 ولا 429 في أي مستوى.** الـ«أخطاء» في مستوى 1000 هي الـload generator نفسه اللي قطع الطلب بعد ١٥ ثانية؛ السيرفر رجّع 200 لكل الطلبات اللي خلّصها. يعني تحت الضغط الشديد بيحصل **طابور** مش انهيار.
-- **الـRPS ثابت عند ~46-48 مهما زاد الحمل.** ده مش باج، ده vCPU واحد: كل صفحة بتاكل ~٢٠ms معالج (boot لارافيل + رندر Blade + استعلامات)، فالسقف = 1000ms ÷ 20ms ≈ 50 طلب/ثانية. زوّد المعالج، يزوّد السقف بنفس النسبة تقريبًا (4 أنوية ≈ 180-200 RPS).
-- **ومن هنا p95 بيطول:** 100 متزامن = 3.74 ثانية، 1000 = 14.8 ثانية. ده قانون ليتل: 1000 متزامن ÷ 48 طلب/ثانية ≈ 21 ثانية انتظار.
-- **الكتابة أسرع ٣ أضعاف من القراءة** (135 مقابل 46) لأن الـwebhook مابيرندرش صفحة ومابيفتحش سيشن. يعني التكلفة في الرندر مش في قاعدة البيانات.
+- **No 500s and no 429s at any level.** The "errors" at 1000 are the load generator giving up after 15 seconds; the server answered 200 to everything it completed. Under heavy load it queues, it does not fall over.
+- **RPS is flat at ~46-48** no matter the concurrency. That is one vCPU: a page costs ~20ms of CPU (framework boot, Blade render, queries), so the ceiling is ~50 req/s. More cores raise it proportionally (~4 cores ≈ 180-200 RPS).
+- **The write path is 3× faster than reads** because the webhook renders no page and opens no session: the cost is rendering, not the database.
+- To serve thousands of concurrent customers: multiple replicas behind a load balancer (the app is stateless), Redis for sessions and cache, MySQL/PostgreSQL instead of SQLite for write-heavy traffic, and full-page caching of the catalogue at the edge. Product pages and orders must stay live because stock is live.
 
-**إزاي توصل لألف عميل متزامن بجد:**
-
-1. **أكتر من نسخة (replicas) ورا load balancer** — التطبيق stateless، فـ٤ نسخ على ٤ أنوية بتدّي ~٢٠٠ RPS.
-2. **سيشن وكاش في Redis** مش على القرص/قاعدة البيانات (`SESSION_DRIVER=redis`, `CACHE_STORE=redis`).
-3. **قاعدة بيانات MySQL/PostgreSQL** بدل SQLite للكتابة الكتير (الـSQLite بيقفل الكتابة كلها على مستوى الملف).
-4. **كاش للصفحات الثابتة** (الرئيسية وقوائم المنتجات) على CDN أو reverse proxy — دي أكبر مكسب لأنها بتشيل الرندر من السيرفر خالص. صفحة المنتج والأوردر لازم تفضل live عشان المخزون.
-5. **OPcache + config/route/view cache** (`php artisan optimize`) — متفعّلين في الأرقام فوق.
-
-سكربتات الاختبار موجودة في `scripts/loadtest/` ومكتوب فيها إزاي تعيدها.
+The scripts used are in `scripts/loadtest/`.
 
 ## Docker
 
@@ -155,23 +128,21 @@ php artisan test        # أو composer test
 docker compose up --build
 ```
 
-بناء على مرحلتين: Node بيبني الأصول، وPHP 8.4 بيخدم التطبيق، والـentrypoint بيعمل migrate + seed أول مرة.
+Multi-stage build: Node builds the assets, PHP 8.4 serves the app, and the entrypoint runs the migrations and seed on first boot.
 
-> **ملاحظة صريحة: ملفات Docker مكتوبة ومراجعة، لكنها ماتجربتش.** بيئة التطوير اللي اتبنى فيها المشروع مفيهاش Docker daemon، فمقدرناش نشغّل `docker compose up`. اللي **اتجرب فعليًا** هو `composer setup` على كلون نضيف (اتذكر تحت). لو الـbuild فشل عندك، افتح issue بالخطأ.
+> **Honest note: the Docker files are written and reviewed but were never executed.** The development environment this project was built in has no Docker daemon, so `docker compose up` was not run. What *was* executed is `composer setup` on a fresh clone (below). If the build fails for you, please open an issue with the error.
 
-## ملاحظات قبل النشر
+## Before going live
 
-- غيّر `admin@dolab.test` وكلمة السر، وشيل بيانات السيدر.
-- `APP_DEBUG=false` و`APP_ENV=production`.
-- حدّد `STORE_WHATSAPP` و`INSTAPAY_HANDLE` و`FAWRY_*` الحقيقيين، وسيب `PAYMENT_SANDBOX=false`.
-- استخدم MySQL أو PostgreSQL في الإنتاج (SQLite كويس للديمو والتطوير).
-- صفحة تتبع الأوردر مفتوحة برقم الأوردر مع rate limit (١٥ محاولة في الدقيقة لكل IP). لو عايز خصوصية أكتر، ضيف رقم الموبايل كشرط تاني.
+- Change the admin account and remove the demo seeder data.
+- `APP_DEBUG=false`, `APP_ENV=production`.
+- Set the real `STORE_WHATSAPP`, `INSTAPAY_HANDLE` and `FAWRY_*`, and set `PAYMENT_SANDBOX=false`.
+- Use MySQL or PostgreSQL (SQLite is fine for the demo).
+- Order tracking is public by order number with a rate limit (15 attempts per minute per IP). If you want more privacy, require the phone number as well.
 
-## الحقوق
+## Credits
 
-- الصور: [Unsplash](https://unsplash.com) بترخيص Unsplash (مسموح تجاريًا بدون إسناد، والإسناد ده باب تقدير).
-- الخط: Cairo، رخصة SIL Open Font License 1.1.
-- الأيقونات: [Heroicons](https://heroicons.com) (MIT).
-- الكود: MIT — شوف [LICENSE](LICENSE).
-
-</div>
+- Photos: [Unsplash](https://unsplash.com) under the Unsplash license.
+- Font: Cairo, SIL Open Font License 1.1.
+- Icons: [Heroicons](https://heroicons.com) (MIT).
+- Code: MIT, see [LICENSE](LICENSE).

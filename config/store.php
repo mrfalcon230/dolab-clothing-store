@@ -7,7 +7,7 @@ return [
 
     /*
      * The shop's WhatsApp number, digits only, with the country code.
-     * Every "اطلب على واتساب" button builds a wa.me link from it.
+     * Every "order on WhatsApp" button builds a wa.me link from it.
      */
     'whatsapp' => env('STORE_WHATSAPP', ''),
 

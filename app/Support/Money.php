@@ -85,11 +85,13 @@ final readonly class Money implements JsonSerializable, Stringable
     }
 
     /**
-     * Human readable price, e.g. "1,250 ج.م".
+     * Human readable price, e.g. "1,250 EGP".
      */
     public function format(): string
     {
-        return $this->formatNumber().' ج.م';
+        // RLI ... PDI: keep the amount and the currency symbol one isolated
+        // right-to-left unit, so the amount and the symbol never render mirrored.
+        return "\u{2067}".$this->formatNumber()."\u{00A0}".'ج.م'."\u{2069}";
     }
 
     public function formatNumber(): string
