@@ -11,9 +11,9 @@
                     <div>
                         <p class="text-[11px] font-bold text-ink-soft">الأوردر</p>
                         <p class="text-xl font-extrabold" dir="ltr">{{ $order->number }}</p>
-                        <p class="mt-1 text-[11px] text-ink-soft">{{ $order->created_at->translatedFormat('j F Y - g:i A') }}</p>
+                        <p class="mt-1 text-[11px] text-ink-soft"><x-admin.date :at="$order->created_at" /></p>
                     </div>
-                    <span class="rounded-full px-3 py-1.5 text-xs font-extrabold ring-1 {{ $order->status->badgeClasses() }}">{{ $order->status->label() }}</span>
+                    <x-admin.status-badge :status="$order->status" class="px-3 py-1 text-[12px]" />
                 </div>
 
                 <div class="mt-5 grid gap-4 text-xs sm:grid-cols-2">
@@ -87,7 +87,7 @@
                                     {{ $event->to_status?->label() }}
                                     @if ($event->note) <span class="text-ink-soft">— {{ $event->note }}</span> @endif
                                 </p>
-                                <p class="text-[10px] text-ink-soft">{{ $event->created_at?->translatedFormat('j M - g:i A') }} · {{ $event->created_by }}</p>
+                                <p class="text-[10px] text-ink-soft"><x-admin.date :at="$event->created_at" /> · {{ $event->created_by }}</p>
                             </div>
                         </li>
                     @endforeach

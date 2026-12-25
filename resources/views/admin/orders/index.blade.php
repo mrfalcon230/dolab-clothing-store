@@ -42,7 +42,7 @@
                     <tr class="border-b border-line/50 last:border-0 hover:bg-surface-2/40">
                         <td class="px-4 py-2.5">
                             <p class="font-bold tabular-nums" dir="ltr">{{ $order->number }}</p>
-                            <p class="text-[10.5px] text-ink-soft">{{ $order->created_at->locale('ar')->diffForHumans() }}</p>
+                            <p class="text-[10.5px] text-ink-soft"><x-admin.date :at="$order->created_at" /></p>
                         </td>
                         <td class="px-4 py-2.5">
                             <p class="font-semibold">{{ $order->customer_name }}</p>

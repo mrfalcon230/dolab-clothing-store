@@ -32,7 +32,7 @@
                         <td class="p-3">{{ $coupon->label() }}</td>
                         <td class="p-3 tabular-nums text-ink-soft">{{ $coupon->min_subtotal_minor?->format() ?? '—' }}</td>
                         <td class="p-3 tabular-nums text-ink-soft">{{ $coupon->used_count }}{{ $coupon->max_uses ? ' / '.$coupon->max_uses : '' }}</td>
-                        <td class="p-3 text-ink-soft">{{ $coupon->expires_at?->translatedFormat('j M Y') ?? '—' }}</td>
+                        <td class="p-3 text-ink-soft">@if ($coupon->expires_at)<x-admin.date :at="$coupon->expires_at" :time="false" />@else — @endif</td>
                         <td class="p-3">
                             <span class="text-[10px] font-extrabold {{ $coupon->is_active ? 'text-emerald-700' : 'text-ink-soft' }}">{{ $coupon->is_active ? 'مفعّل' : 'موقوف' }}</span>
                         </td>
